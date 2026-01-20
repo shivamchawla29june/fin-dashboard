@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//Users/shivamchawla/RisingTeam/kit/**)",
+      "Bash(mkdir:*)",
+      "Bash(django-admin startproject:*)",
+      "Bash(python -m pip install:*)",
+      "Bash(python3:*)",
+      "Bash(source:*)",
+      "Bash(pip install:*)",
+      "Bash(python manage.py startapp:*)",
+      "Bash(npm create:*)",
+      "Bash(npm install)",
+      "Bash(npm install:*)",
+      "Bash(tree:*)",
+      "Bash(npm run type-check:*)",
+      "Bash(pipenv install:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

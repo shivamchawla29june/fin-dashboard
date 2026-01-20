@@ -1,0 +1,71 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:14-alpine
+    container_name: skeleton_app_db
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    environment:
+      - POSTGRES_DB=skeleton_app
+      - POSTGRES_USER=skeleton_user
+      - POSTGRES_PASSWORD=skeleton_password
+    ports:
+      - "5432:5432"
+    networks:
+      - skeleton_app_network
+
+  redis:
+    image: redis:7-alpine
+    container_name: skeleton_app_redis
+    ports:
+      - "6379:6379"
+    networks:
+      - skeleton_app_network
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: skeleton_app_backend
+    volumes:
+      - ./backend:/app
+      - ./Pipfile:/app/Pipfile
+      - ./Pipfile.lock:/app/Pipfile.lock
+    ports:
+      - "8000:8000"
+    environment:
+      - DEBUG=True
+      - DATABASE_URL=postgresql://skeleton_user:skeleton_password@db:5432/skeleton_app
+      - REDIS_URL=redis://redis:6379
+      - DJANGO_SETTINGS_MODULE=config.environments.local
+    depends_on:
+      - db
+      - redis
+    networks:
+      - skeleton_app_network
+    command: python manage.py runserver 0.0.0.0:8000
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.dev
+    container_name: skeleton_app_frontend
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    ports:
+      - "5173:5173"
+    environment:
+      - VITE_API_URL=http://localhost:8000
+    depends_on:
+      - backend
+    networks:
+      - skeleton_app_network
+
+volumes:
+  postgres_data:
+
+networks:
+  skeleton_app_network:
+    driver: bridge

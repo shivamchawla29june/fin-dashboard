@@ -1,0 +1,47 @@
+[[source]]
+name = "pypi"
+url = "https://pypi.org/simple"
+verify_ssl = true
+
+[requires]
+python_version = "3.13"
+
+[dev-packages]
+black = "*"
+flake8 = "*"
+mypy = "*"
+django-stubs = "*"
+djangorestframework-stubs = "*"
+django-debug-toolbar = "*"
+isort = "*"
+coverage = "*"
+pytest = "*"
+pytest-django = "*"
+pytest-cov = "*"
+pre-commit = "*"
+
+[packages]
+django = "*"
+djangorestframework = "*"
+django-extensions = "*"
+django-cors-headers = "*"
+django-environ = "*"
+psycopg2-binary = "*"
+dj-database-url = "*"
+python-decouple = "*"
+python-dotenv = "*"
+gunicorn = "*"
+celery = "*"
+django-celery-beat = "*"
+django-redis = "*"
+redis = "*"
+sentry-sdk = "*"
+pillow = "*"
+drf-yasg = "*"
+plaid-python = "*"
+pandas = "*"
+numpy = "*"
+scikit-learn = "*"
+cryptography = "*"
+python-dateutil = "*"
+requests = "*"

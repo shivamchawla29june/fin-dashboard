@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Test</title>
+</head>
+<body>
+    <h1>Testing if server works</h1>
+    <script>
+        fetch('http://localhost:3000')
+            .then(response => response.text())
+            .then(text => {
+                console.log('Server responded with:', text.substring(0, 100));
+                document.body.innerHTML += '<p>Server is working!</p>';
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                document.body.innerHTML += '<p>Error connecting to server: ' + error + '</p>';
+            });
+    </script>
+</body>
+</html>
